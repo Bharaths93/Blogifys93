@@ -1,20 +1,34 @@
-// STARTING STATE: "Bad" API responses
+// src/controllers/posts.controller.js
+
 const posts = [
-  { id: 1, title: "Learning Git", content: "Git is essential for developers." },
-  { id: 2, title: "Express Basics", content: "Express makes Node.js easy." },
+  { id: 1, title: "Post One", content: "This is post one" },
+  { id: 2, title: "Post Two", content: "This is post two" },
 ];
 
+// REFACTORED: Now uses status 200 and standard JSON envelope
 const getAllPosts = async (req, res) => {
-  // TODO: Refactor this to use standard JSON envelope
-  res.send(posts);
+  res.status(200).json({
+    success: true,
+    data: posts,
+  });
 };
 
+// REFACTORED: Now uses status 200 and standard JSON envelope
 const getPostById = async (req, res) => {
-  const post = posts.find((p) => p.id === parseInt(req.params.id));
-  if (!post) return res.status(404).send("Post not found");
+  const id = parseInt(req.params.id);
+  const post = posts.find((p) => p.id === id);
 
-  // TODO: Refactor this to use standard JSON envelope
-  res.send(post);
+  if (!post) {
+    return res.status(404).json({
+      success: false,
+      message: "Post not found",
+    });
+  }
+
+  res.status(200).json({
+    success: true,
+    data: post,
+  });
 };
 
 module.exports = { getAllPosts, getPostById };
